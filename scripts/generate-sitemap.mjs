@@ -124,10 +124,13 @@ const tier23Text = fs.existsSync(tier23Src) ? fs.readFileSync(tier23Src, "utf8")
 const tier23Slugs = [...tier23Text.matchAll(/build\(\s*"([a-z-]+)"/g)].map(m => m[1]);
 const batch2Text = fs.readFileSync(path.join(ROOT, "src/data/cityDepthBatch2.ts"), "utf8");
 const batch2Slugs = [...batch2Text.matchAll(/slug:\s*"([a-z-]+)"/g)].map(m => m[1]);
+const batch3Text = fs.readFileSync(path.join(ROOT, "src/data/cityExpansionBatch3.ts"), "utf8");
+const batch3Slugs = [...batch3Text.matchAll(/slug:\s*"([a-z-]+)"/g)].map(m => m[1]);
 const locationSlugs = [...locationText.matchAll(/slug:\s*"([a-z-]+)"/g)]
   .map(m => m[1])
   .concat(tier23Slugs)
   .concat(batch2Slugs)
+  .concat(batch3Slugs)
   // dedupe (multiple slug:"..." per record, we want unique top-level entries)
   .filter((v, i, arr) => arr.indexOf(v) === i);
 // Locations hub — the crawlable index that links every city page.

@@ -8,6 +8,8 @@
 - External plagiarism coverage is not verified by an internal duplicate check; do not claim a plagiarism-free guarantee or human authorship.
 - Pilot implementation: Kanpur and Varanasi have sourced long-form guides, per-city downloads, contents navigation and contextual proposal links. Other city guides and the 18 additional routes remain unfinished; researched candidates are not published pages.
 - Four independent research tasks are drafting the 18 additional cities; integrate only after sources, eligible word counts and originality checks are reviewed.
+- Reviewed expansion: Morbi, Solapur, Erode, Karur, Guntur and Tirupati added (88 Indian / 93 total routes; 8 qualifying guides). Twelve further city routes and remaining existing long-form guides are still open.
+- QA for these six new cities: 12 desktop/mobile checks passed, proposal links and hub links verified, self-canonicals use digitalpenta.app, 239 unique sitemap URLs; internal exact/near-paragraph checks found no matches. No publish.
 
 ## Security audit — 15 Nov 2026
 - [x] Review the completed deep scan: arbitrary outbound website probes, caller-targeted PageSpeed requests and arbitrary-user role lookup remain open for investigation; do not claim them fixed.

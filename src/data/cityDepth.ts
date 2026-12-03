@@ -15,6 +15,7 @@
 
 import { CITY_DEPTH_TIER23 } from "./cityDepthTier23";
 import { CITY_DEPTH_BATCH2 } from "./cityDepthBatch2";
+import { CITY_EXPANSION_BATCH3 } from "./cityExpansionBatch3";
 
 export interface CityDepth {
   slug: string;
@@ -266,7 +267,9 @@ const CITY_DEPTH: CityDepth[] = [
 ];
 
 /** Metro depth set + tier-2/3 batch (cityDepthTier23.ts). */
-const ALL_DEPTH: CityDepth[] = [...CITY_DEPTH, ...CITY_DEPTH_TIER23, ...CITY_DEPTH_BATCH2];
+const ALL_DEPTH: CityDepth[] = [...CITY_DEPTH, ...CITY_DEPTH_TIER23, ...CITY_DEPTH_BATCH2,
+  ...CITY_EXPANSION_BATCH3.map((city) => ({ slug: city.slug, marketNotes: [city.planningNote], districts: [], budgets: [], serpReality: city.localAngle, faqs: city.faqs })),
+];
 
 const DEPTH_INDEX = new Map(ALL_DEPTH.map((c) => [c.slug, c]));
 

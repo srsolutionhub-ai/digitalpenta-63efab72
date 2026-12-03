@@ -15,6 +15,7 @@ import type { LocationData } from "./locationData";
 import { getCityRegistryEntry } from "./cityRegistry";
 import { getCityDepth } from "./cityDepth";
 import { CITY_PAGES_BATCH2 } from "./cityDepthBatch2";
+import { CITY_EXPANSION_BATCH3 } from "./cityExpansionBatch3";
 
 const PHONE = "+91-88601-00039";
 const EMAIL = "support@digitalpenta.com";
@@ -80,6 +81,7 @@ function build(slug: string, tagline: string, description: string): LocationData
 }
 
 export const TIER23_LOCATIONS: LocationData[] = [
+  ...CITY_EXPANSION_BATCH3.map(({ slug, tagline, description }) => build(slug, tagline, description)),
   ...CITY_PAGES_BATCH2.map(({ slug, tagline, description }) => build(slug, tagline, description)),
   build(
     "kanpur",

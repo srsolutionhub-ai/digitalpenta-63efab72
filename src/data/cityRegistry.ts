@@ -13,6 +13,8 @@
  *    the registry drives the hub, sitemap planning and content batches.
  */
 
+import { CITY_EXPANSION_BATCH3 } from "./cityExpansionBatch3";
+
 export type CityTier = 1 | 2 | 3;
 
 export interface CityRegistryEntry {
@@ -29,6 +31,7 @@ export interface CityRegistryEntry {
 }
 
 export const CITY_REGISTRY: CityRegistryEntry[] = [
+  ...CITY_EXPANSION_BATCH3,
   // ── Tier 1 (metros + NCR) ─────────────────────────────────────────────
   { slug: "delhi", city: "New Delhi", state: "Delhi", tier: 1, industries: ["Real Estate", "Healthcare", "Education", "E-commerce", "Government Services"], localAngle: "India's administrative capital with the country's densest concentration of SMEs and startups", lat: "28.6139", lng: "77.2090" },
   { slug: "mumbai", city: "Mumbai", state: "Maharashtra", tier: 1, industries: ["BFSI", "Entertainment", "Real Estate", "D2C Brands", "Logistics"], localAngle: "India's financial capital and most expensive paid-media auction market", lat: "19.0760", lng: "72.8777" },

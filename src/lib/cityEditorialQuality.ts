@@ -1,6 +1,6 @@
 /** Remove Markdown-only syntax and the reference appendix from eligible prose. */
 export function eligibleEditorialText(text: string): string {
-  return text.split(/^##\s+(?:Sources|References)\b/im)[0]
+  return text.split(/^##\s+(?:\d+\.?\s+)?(?:(?:Official|Research)\s+)?(?:Sources?|References)\b/im)[0]
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/https?:\/\/\S+/g, "")

@@ -36,7 +36,7 @@ export default function CityDepthSection({ citySlug, city, hideFaqs = false, alr
         </div>
 
         {/* Micro-markets — hyperlocal relevance signals */}
-        <div className="mt-10">
+        {depth.districts.length > 0 && <div className="mt-10">
           <h3 className="font-display font-semibold text-lg text-foreground mb-4 flex items-center gap-2">
             <Building2 className="w-4 h-4 text-primary" /> Local market areas to consider in {city}
           </h3>
@@ -50,7 +50,7 @@ export default function CityDepthSection({ citySlug, city, hideFaqs = false, alr
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
 
         {/* Budget benchmarks */}
         {depth.budgets.length > 0 && <div className="mt-10">

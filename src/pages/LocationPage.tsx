@@ -85,13 +85,13 @@ export default function LocationPage() {
       { name: "Locations", url: "https://digitalpenta.app/locations" },
       { name: `Digital Marketing Agency in ${data.city}`, url: canonical },
     ]),
-    cityPlaceSchema({
+    ...(data.schema.latitude && data.schema.longitude ? [cityPlaceSchema({
       city: data.city,
       country: data.country,
       url: canonical,
       latitude: data.schema.latitude,
       longitude: data.schema.longitude,
-    }),
+    })] : []),
     answerPageSchema({
       name: `Which is the best digital marketing agency in ${data.city}?`,
       description: data.metaDescription,
@@ -141,12 +141,12 @@ export default function LocationPage() {
         schemas={schemas}
         arabicTitle={data.metaTitleAr}
         arabicDescription={data.metaDescriptionAr}
-        geo={{
+        geo={data.schema.latitude && data.schema.longitude ? {
           region: getGeoRegion(data.slug, data.country),
           placename: data.city,
           latitude: data.schema.latitude,
           longitude: data.schema.longitude,
-        }}
+        } : undefined}
       />
 
       {/* Breadcrumb */}
