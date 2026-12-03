@@ -2,8 +2,8 @@
  * City registry — the single source of truth for which cities Digital Penta
  * targets with local landing pages, and what makes each market distinct.
  *
- * 120+ Indian cities: ~30% tier-1, ~70% tier-2/3 (the growth markets where
- * digital adoption is compounding fastest and agency competition is thin).
+ * Coverage is derived from the actual records below, not an aspirational total.
+ * Tiers are internal editorial planning groups, not official classifications.
  *
  * Rules:
  *  - `industries` and `localAngle` must be real, verifiable facts about the

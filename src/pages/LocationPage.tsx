@@ -48,7 +48,7 @@ export default function LocationPage() {
         <SEOHead
           title="Location Not Found | Digital Penta"
           description="This location page doesn't exist. Browse Digital Penta's service locations across India and the Gulf."
-          canonical="https://digitalpenta.com/locations"
+          canonical="https://digitalpenta.app/locations"
           noindex
         />
         <section className="pt-32 pb-20 text-center">
@@ -63,7 +63,7 @@ export default function LocationPage() {
   }
 
   const isMiddleEast = data.region === "middle-east";
-  const canonical = `https://digitalpenta.com/locations/${data.slug}`;
+  const canonical = `https://digitalpenta.app/locations/${data.slug}`;
   const countryCode = COUNTRY_CODE[data.country] ?? "IN";
 
   /* hreflang alternates */
@@ -81,8 +81,8 @@ export default function LocationPage() {
 
   const schemas: Record<string, unknown>[] = [
     breadcrumbSchema([
-      { name: "Home", url: "https://digitalpenta.com/" },
-      { name: "Locations", url: "https://digitalpenta.com/locations" },
+      { name: "Home", url: "https://digitalpenta.app/" },
+      { name: "Locations", url: "https://digitalpenta.app/locations" },
       { name: `Digital Marketing Agency in ${data.city}`, url: canonical },
     ]),
     cityPlaceSchema({
@@ -559,7 +559,7 @@ export default function LocationPage() {
         services={data.services}
       />
 
-      <CityDepthSection citySlug={data.slug} city={data.city} hideFaqs />
+      <CityDepthSection citySlug={data.slug} city={data.city} hideFaqs alreadyVisibleNotes={[data.description]} />
 
       <Suspense fallback={null}>
         <CityEditorialArticle key={data.slug} citySlug={data.slug} city={data.city} />

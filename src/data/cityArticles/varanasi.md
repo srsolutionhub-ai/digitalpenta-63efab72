@@ -140,6 +140,14 @@ For a saree enquiry, identify the exact product code and whether a temporary res
 
 When a request cannot be fulfilled, present verified alternatives without disguising the change. A different fabric, room category or date should be described as a new option requiring the customer’s decision. Keep the original request and the agreed replacement visible to staff so later support does not rely on memory.
 
+## Make post-purchase information easy to retrieve
+
+A saree customer may return to the website looking for care guidance rather than another promotion. Connect the approved instructions to the product reference and explain when the customer should contact the seller for clarification. Avoid a universal care promise when different materials or embellishments need different handling.
+
+Hospitality follow-up has a different purpose. Guests may need an invoice, a correction to booking details or help locating something they left behind. Provide a clear support route tied to the reservation reference, without publishing personal information or requesting payment details through an unsecured form.
+
+Separate these service requests from new sales enquiries in staff work queues. A customer with an unresolved delivery concern should not receive an automated upsell because they clicked an email link. Keeping the question, owner and status together helps the team respond coherently, and makes it possible to evaluate service issues without misreporting them as fresh demand.
+
 ## Start with one measurable commercial objective
 
 Before requesting a proposal, assemble approved product or room records, relevant photographs, operating policies and the current enquiry process. Use anonymised examples to explain repeated questions or bottlenecks. Include constraints: available staff, supported order types, booking capacity and required approvals.

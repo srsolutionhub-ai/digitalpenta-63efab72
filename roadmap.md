@@ -7,6 +7,7 @@
 - [ ] Preserve loading performance; verify routes, sitemap, robots, schemas, mobile layouts and enquiry paths.
 - External plagiarism coverage is not verified by an internal duplicate check; do not claim a plagiarism-free guarantee or human authorship.
 - Pilot implementation: Kanpur and Varanasi have sourced long-form guides, per-city downloads, contents navigation and contextual proposal links. Other city guides and the 18 additional routes remain unfinished; researched candidates are not published pages.
+- Four independent research tasks are drafting the 18 additional cities; integrate only after sources, eligible word counts and originality checks are reviewed.
 
 ## Security audit — 15 Nov 2026
 - [x] Review the completed deep scan: arbitrary outbound website probes, caller-targeted PageSpeed requests and arbitrary-user role lookup remain open for investigation; do not claim them fixed.

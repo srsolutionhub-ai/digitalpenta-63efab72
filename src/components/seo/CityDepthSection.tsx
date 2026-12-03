@@ -6,6 +6,7 @@ interface Props {
   citySlug: string;
   city: string;
   hideFaqs?: boolean;
+  alreadyVisibleNotes?: string[];
 }
 
 /**
@@ -14,7 +15,7 @@ interface Props {
  * Pure presentation, no data fetching, no charts: renders only when the city
  * has a hand-written depth record so the perf budget stays intact.
  */
-export default function CityDepthSection({ citySlug, city, hideFaqs = false }: Props) {
+export default function CityDepthSection({ citySlug, city, hideFaqs = false, alreadyVisibleNotes = [] }: Props) {
   const depth = getCityDepth(citySlug);
   if (!depth) return null;
 
@@ -29,7 +30,7 @@ export default function CityDepthSection({ citySlug, city, hideFaqs = false }: P
         </h2>
 
         <div className="space-y-4 text-muted-foreground leading-relaxed text-[15px]">
-          {depth.marketNotes.map((p) => (
+          {depth.marketNotes.filter((paragraph) => !alreadyVisibleNotes.some((visible) => visible.trim() === paragraph.trim())).map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
         </div>

@@ -35,8 +35,9 @@ export default function CityEditorialArticle({ citySlug, city }: { citySlug: str
     </section>
   );
 
-  const headings = [...content.matchAll(/^## (.+)$/gm)].map((match, index) => ({ label: match[1], id: `city-guide-${index}` }));
-  let headingIndex = 0;
+  const headings = content.split("\n").flatMap((line, index) => line.startsWith("## ")
+    ? [{ label: line.slice(3), id: `city-guide-line-${index + 1}`, line: index + 1 }]
+    : []);
 
   return (
     <section className="border-t border-border/30 py-16" aria-label={`${city} business guide`} data-city-editorial>
@@ -49,12 +50,15 @@ export default function CityEditorialArticle({ citySlug, city }: { citySlug: str
             </li>)}
           </ol>
         </nav>
-        <article className="prose prose-invert max-w-none prose-headings:font-display prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-li:text-muted-foreground prose-a:text-primary prose-strong:text-foreground [overflow-wrap:anywhere]">
+        <article className="mx-auto max-w-[72ch] text-[17px] leading-[1.8] text-muted-foreground [overflow-wrap:anywhere] [&_strong]:font-semibold [&_strong]:text-foreground">
           <ReactMarkdown components={{
-            h1: ({ children }) => <h2 className="mb-6 text-2xl md:text-3xl">{children}</h2>,
-            h2: ({ children }) => <h3 id={`city-guide-${headingIndex++}`} className="scroll-mt-28 mt-12 text-xl md:text-2xl">{children}</h3>,
-            h3: ({ children }) => <h4 className="mt-8 text-lg">{children}</h4>,
-            a: ({ href, children }) => <a href={href} target={href?.startsWith("https://") ? "_blank" : undefined} rel={href?.startsWith("https://") ? "noopener noreferrer" : undefined}>{children}</a>,
+            h1: ({ children }) => <h2 className="mb-6 font-display font-semibold text-2xl leading-snug text-foreground md:text-3xl">{children}</h2>,
+            h2: ({ node, children }) => <h3 id={`city-guide-line-${node?.position?.start.line}`} className="scroll-mt-28 mb-5 mt-12 font-display font-semibold text-xl leading-snug text-foreground md:text-2xl">{children}</h3>,
+            h3: ({ children }) => <h4 className="mb-4 mt-8 font-display font-semibold text-lg leading-snug text-foreground">{children}</h4>,
+            p: ({ children }) => <p className="mb-5">{children}</p>,
+            ul: ({ children }) => <ul className="mb-6 list-disc space-y-3 pl-6">{children}</ul>,
+            ol: ({ children }) => <ol className="mb-6 list-decimal space-y-3 pl-6">{children}</ol>,
+            a: ({ href, children }) => <a className="text-primary underline underline-offset-4 focus-visible:outline-primary" href={href} target={href?.startsWith("https://") ? "_blank" : undefined} rel={href?.startsWith("https://") ? "noopener noreferrer" : undefined}>{children}</a>,
           }}>{content}</ReactMarkdown>
         </article>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-border/30 pt-8">

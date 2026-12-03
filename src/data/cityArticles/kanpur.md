@@ -132,6 +132,14 @@ Explain the intended enquiry route on the relevant page. Avoid publishing exclus
 
 Report these opportunities separately when their qualification criteria and sales cycles differ. A partner enquiry awaiting commercial review should not be labelled unsuccessful merely because it does not follow the same steps as a one-off order. The goal is consistent records and appropriate follow-up, not a pipeline that forces every buyer into one pattern.
 
+## Give repeat buyers a dependable reorder reference
+
+A repeat order should not depend on someone finding an old photograph in a messaging thread. Preserve the approved item code, specification revision and agreed packaging reference so a buyer can explain what they want to repeat. Ask whether the new requirement is identical or whether quantity, colour, branding or destination has changed.
+
+Do not assume that a previous quotation establishes current availability, price or production timing. The appropriate team should recheck those conditions before confirming the next order. A secure buyer area can show approved references without publicly exposing commercial terms or customer-owned designs. Start with a simple request-for-review action rather than a button that silently commits production.
+
+For Kanpur suppliers handling both leather goods and industrial components, the reorder fields may differ substantially. A belt assortment can require size and colour breakdowns, while a drawing-based component needs the correct drawing revision. Choose fields for the actual category instead of asking every buyer to complete an unnecessarily complicated universal form.
+
 ## Prepare a brief that makes the first discussion useful
 
 Bring priority products, suitable buyer types, order conditions, supported destinations and the evidence available for product claims. Include existing systems, approval responsibilities and what the business does not supply. Remove sensitive customer information from sample enquiries before sharing them for planning.

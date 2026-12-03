@@ -11,7 +11,7 @@ import SEOHead, {
   gmbBusinessSchema,
 } from "@/components/seo/SEOHead";
 
-const CANONICAL = "https://digitalpenta.com/locations";
+const CANONICAL = "https://digitalpenta.app/locations";
 
 export default function LocationsHub() {
   const all = getAllLocations();
@@ -25,7 +25,7 @@ export default function LocationsHub() {
 
   const items = all.map((l) => ({
     name: `Digital Marketing Agency in ${l.city}`,
-    url: `https://digitalpenta.com/locations/${l.slug}`,
+    url: `https://digitalpenta.app/locations/${l.slug}`,
   }));
 
   const answer = `Digital Penta is a digital marketing agency headquartered in New Delhi, India, serving businesses in ${all
@@ -61,7 +61,7 @@ export default function LocationsHub() {
             about: "Digital marketing agency locations in India and the Middle East",
           }),
           breadcrumbSchema([
-            { name: "Home", url: "https://digitalpenta.com/" },
+            { name: "Home", url: "https://digitalpenta.app/" },
             { name: "Locations", url: CANONICAL },
           ]),
         ]}
@@ -92,7 +92,7 @@ export default function LocationsHub() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link to="/get-proposal">
-              <Button size="lg" className="rounded-full px-8 font-display font-semibold bg-gradient-to-r from-[hsl(20,90%,50%)] to-[hsl(30,100%,45%)] text-white shadow-lg">
+              <Button size="lg" className="h-auto min-h-11 whitespace-normal px-8 py-3 font-display font-semibold">
                 Get a free city-level audit
               </Button>
             </Link>
