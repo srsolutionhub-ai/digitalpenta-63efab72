@@ -14,6 +14,7 @@
  */
 
 import { getFirstTouchAttribution, getLastTouch } from "./attribution";
+import { readChoice } from "./consent";
 
 const VISITOR_KEY = "visitor_id";
 const VISITOR_SIG_KEY = "visitor_sig";
@@ -66,6 +67,7 @@ function uuid(): string {
 }
 
 export function getVisitorId(): string {
+  if (readChoice("analytics") !== "granted") return "";
   let id = ls.get(VISITOR_KEY);
   if (!id) { id = uuid(); ls.set(VISITOR_KEY, id); }
   return id;
@@ -73,10 +75,12 @@ export function getVisitorId(): string {
 
 /** Server-issued proof that this browser owns its visitor id (needed to update the profile). */
 export function getVisitorSig(): string | null {
+  if (readChoice("analytics") !== "granted") return null;
   return ls.get(VISITOR_SIG_KEY);
 }
 
 export function getSessionId(): string {
+  if (readChoice("analytics") !== "granted") return "";
   try {
     let s = sessionStorage.getItem(SESSION_KEY);
     if (!s) { s = uuid(); sessionStorage.setItem(SESSION_KEY, s); }
@@ -107,6 +111,7 @@ let cachedVisit: VisitInfo | null = null;
 
 /** Increments the session-level visit counter exactly once per browser session. */
 export function registerVisit(): VisitInfo {
+  if (readChoice("analytics") !== "granted") return { visitCount: 0, isReturning: false, lastVisitAt: null, daysSinceLastVisit: null };
   if (cachedVisit) return cachedVisit;
   const prev = readVisits();
   let counted = false;
@@ -133,13 +138,14 @@ export function getVisitInfo(): VisitInfo {
 }
 
 function firstTouch(): FirstTouch {
+  if (readChoice("analytics") !== "granted") return { referrer: "direct", landing: window.location.pathname, at: Date.now() };
   try {
     const raw = JSON.parse(ls.get(FIRST_TOUCH_KEY) || "null");
     if (raw?.at) return raw as FirstTouch;
   } catch { /* noop */ }
   const params = new URLSearchParams(window.location.search);
   const ft: FirstTouch = {
-    referrer: document.referrer || "direct",
+    referrer: document.referrer ? new URL(document.referrer).origin : "direct",
     utmSource: params.get("utm_source") ?? undefined,
     utmMedium: params.get("utm_medium") ?? undefined,
     utmCampaign: params.get("utm_campaign") ?? undefined,
@@ -203,7 +209,7 @@ let currentPath = "";
 
 function tickActive(): void {
   const now = Date.now();
-  if (document.visibilityState === "visible") activeMs += now - lastTick;
+  if (consented && document.visibilityState === "visible") activeMs += now - lastTick;
   lastTick = now;
 }
 
@@ -251,7 +257,7 @@ function send(useBeacon = false) {
   // Send when there are events, or when ≥5s of new engaged time has piled up
   // (heartbeat flushes engagement even on pages with no clicks).
   const pendingEngaged = Math.round(activeMs / 1000) - lastSentEngagedSec;
-  if (!consented || (queue.length === 0 && pendingEngaged < 5)) return;
+  if (!consented || readChoice("analytics") !== "granted" || (queue.length === 0 && pendingEngaged < 5)) return;
   // One request at a time until this browser holds its signed id, so parallel
   // first requests can't be treated as an impostor. On unload we always send.
   if (inFlight && !useBeacon && !getVisitorSig()) { scheduleFlush(1500); return; }
@@ -265,6 +271,7 @@ function send(useBeacon = false) {
   void fetch(FN_URL, { method: "POST", headers, body, keepalive: true })
     .then((r) => r.json())
     .then((d: { visitor_sig?: string; visitor_id?: string; reset?: boolean }) => {
+      if (!consented || readChoice("analytics") !== "granted") return;
       if (d?.visitor_id) ls.set(VISITOR_KEY, d.visitor_id); // server moved us to a fresh id
       if (d?.reset) {
         ls.set(VISITOR_KEY, uuid());
@@ -283,15 +290,16 @@ function scheduleFlush(delay = 4000) {
   flushTimer = setTimeout(() => { flushTimer = null; send(); }, delay);
 }
 
-/** Queue an event. Held in memory until consent is granted. */
+/** Queue only newly permitted events; refused activity is never replayed. */
 export function queueVisitorEvent(
   action: string,
   opts: { data?: Record<string, unknown>; category?: string; label?: string; value?: number; pageUrl?: string } = {},
 ): void {
   if (typeof window === "undefined") return;
+  if (!consented || readChoice("analytics") !== "granted") return;
   queue.push({
     action,
-    pageUrl: opts.pageUrl ?? window.location.href,
+    pageUrl: opts.pageUrl ?? window.location.origin + window.location.pathname,
     sessionId: getSessionId(),
     ts: Date.now(),
     ...opts,
@@ -302,12 +310,27 @@ export function queueVisitorEvent(
 
 /** Called by the cookie banner. Enables or permanently discards tracking. */
 export function setTrackingConsent(granted: boolean): void {
-  consented = granted;
-  if (!granted) { queue.length = 0; return; }
+  const previously = consented;
+  consented = granted && readChoice("analytics") === "granted";
+  if (!consented) {
+    queue.length = 0;
+    if (flushTimer) clearTimeout(flushTimer);
+    activeMs = 0; lastSentEngagedSec = 0; pageViewCount = 0; interests.clear(); cachedVisit = null;
+    for (const key of [VISITOR_KEY, VISITOR_SIG_KEY, VISITS_KEY, FIRST_TOUCH_KEY]) {
+      try { localStorage.removeItem(key); } catch { /* noop */ }
+    }
+    try { sessionStorage.removeItem(SESSION_KEY); sessionStorage.removeItem("dp_visit_counted"); } catch { /* noop */ }
+    return;
+  }
+  if (!previously) {
+    started = Date.now(); lastTick = started; pageEnterTs = started;
+    registerVisit(); firstTouch(); trackPagePath(window.location.pathname);
+  }
   scheduleFlush(1200);
 }
 
 export function trackPagePath(path: string): void {
+  if (!consented) { currentPath = path; pageEnterTs = Date.now(); return; }
   // Close out the previous page with the active seconds spent on it.
   if (currentPath && currentPath !== path) {
     tickActive();

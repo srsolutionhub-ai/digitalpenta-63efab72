@@ -7,6 +7,7 @@
 import { captureAttribution, getLastTouch, getFirstTouchAttribution } from "./attribution";
 import { trackConversion } from "@/lib/events";
 import { getVisitorId, getVisitorSig } from "@/lib/visitorTracking";
+import { readChoice } from "./consent";
 
 export type LeadForm = "contact" | "homepage" | "audit" | "proposal" | "data_request" | "tool";
 
@@ -74,12 +75,15 @@ export async function submitLead(p: LeadPayload): Promise<{ leadId?: string; dup
       page: window.location.pathname,
       utm: readUtm(),
       first_touch: readFirstTouch(),
-      visitor_id: getVisitorId(),
-      visitor_sig: getVisitorSig() ?? undefined,
+      visitor_id: readChoice("analytics") === "granted" ? getVisitorId() : undefined,
+      visitor_sig: readChoice("analytics") === "granted" ? getVisitorSig() ?? undefined : undefined,
     }),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new LeadError(body?.error ?? "Something went wrong. Please try again.", res.status, body?.fields);
-  trackConversion("generate_lead", { form: p.form, service: p.service });
+  // Spam traps and deduplicated retries are not new CRM enquiries.
+  if (body.lead_id && !body.duplicate) {
+    trackConversion("generate_lead", { form: p.form, service: p.service, event_id: `lead_${body.lead_id}` });
+  }
   return { leadId: body.lead_id, duplicate: body.duplicate };
 }

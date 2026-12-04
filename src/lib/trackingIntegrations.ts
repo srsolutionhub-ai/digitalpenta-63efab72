@@ -22,10 +22,13 @@ async function fetchAndApply(): Promise<void> {
     const res = await fetch(url, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
     if (!res.ok) return;
     const rows = (await res.json().catch(() => [])) as { provider: string; public_id: string }[];
+    // Establish container ownership before a GA4 or Pixel setter can boot.
+    const gtm = rows.find((r) => r.provider === "gtm");
+    if (gtm?.public_id) setGtmId(gtm.public_id);
     for (const r of rows) {
       if (!r?.public_id) continue;
       if (r.provider === "ga4") setGa4MeasurementId(r.public_id);
-      else if (r.provider === "gtm") setGtmId(r.public_id);
+      else if (r.provider === "gtm") continue;
       else if (r.provider === "meta_pixel") setPixelId(r.public_id);
       else if (r.provider === "linkedin") setLinkedInId(r.public_id);
     }

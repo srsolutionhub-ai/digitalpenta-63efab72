@@ -113,7 +113,7 @@ export default function CaseStudiesSection() {
               name: `${c.title} — ${c.metric} ${c.metricLabel}`,
               about: c.industry,
               description: c.description,
-              url: "https://digitalpenta.com/portfolio",
+              url: "https://digitalpenta.app/portfolio",
             },
           })),
         }}

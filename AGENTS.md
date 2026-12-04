@@ -6,3 +6,4 @@
 - Gate new city records on a reviewed per-city guide and source references; editorial QA counts eligible prose and flags substantial near-copies so URL and reference padding cannot pass the depth requirement.
 - Represent remote city coverage as Service areaServed rather than fictional LocalBusiness branches; agency identity and verified HQ remain sitewide.
 - Share homepage FAQ records between the accordion and route schema so answers cannot drift; keep route-specific FAQ markup out of the static sitewide head.
+- Use the shared consent module for per-purpose permission and cross-tab changes; establish GTM ownership before direct tag setters so a single container owns GA4/Meta and refused events are never replayed.

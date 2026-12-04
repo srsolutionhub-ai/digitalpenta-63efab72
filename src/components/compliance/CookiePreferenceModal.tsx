@@ -9,6 +9,9 @@ import { setTrackingConsent } from "@/lib/visitorTracking";
 import { setGa4Consent } from "@/lib/ga4";
 import { setMarketingConsent } from "@/lib/marketingTags";
 import { initTrackingIntegrations } from "@/lib/trackingIntegrations";
+import { readChoice, saveChoices, needsAnswer, onConsentChange } from "@/lib/consent";
+import { captureAttribution, clearAttribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "cookie_consent_v1";
 
@@ -21,6 +24,7 @@ function getStored(): Prefs | null {
 }
 
 export function applyConsent(prefs: Prefs) {
+  prefs = { ...prefs, analytics: readChoice("analytics") === "granted", marketing: readChoice("advertising") === "granted" };
   (window as any).__consent = prefs;
   // GA4 Consent Mode v2 — loads/blocks the tag to match the visitor's choice
   setGa4Consent(!!prefs.analytics, !!prefs.marketing);
@@ -28,6 +32,8 @@ export function applyConsent(prefs: Prefs) {
   setMarketingConsent(!!prefs.marketing, !!prefs.analytics);
   // Enables/discards the first-party audience pipeline (visitor_profiles + analytics_events)
   setTrackingConsent(!!prefs.analytics);
+  if (prefs.analytics || prefs.marketing) captureAttribution();
+  else clearAttribution();
 }
 
 
@@ -38,22 +44,41 @@ export default function CookiePreferenceModal() {
 
   useEffect(() => {
     const stored = getStored();
-    if (stored) { setPrefs(stored); applyConsent(stored); }
-    else setShowBanner(true);
+    // Preserve each existing purpose independently during the one-time migration.
+    if (stored) {
+      const migration: Partial<Record<"analytics" | "advertising", "granted" | "denied">> = {};
+      if (readChoice("analytics") === null) migration.analytics = stored.analytics ? "granted" : "denied";
+      if (readChoice("advertising") === null) migration.advertising = stored.marketing ? "granted" : "denied";
+      if (Object.keys(migration).length) saveChoices(migration);
+    }
+    let lastAnalytics = false;
+    let lastMarketing = false;
+    const sync = () => {
+      const next: Prefs = { ...(getStored() ?? DEFAULTS), analytics: readChoice("analytics") === "granted", marketing: readChoice("advertising") === "granted" };
+      setPrefs(next);
+      applyConsent(next);
+      // One current-page view on first grant, never a replay of earlier activity.
+      if ((next.analytics && !lastAnalytics) || (next.marketing && !lastMarketing)) trackEvent("page_view");
+      lastAnalytics = next.analytics;
+      lastMarketing = next.marketing;
+      void needsAnswer(["analytics", "advertising"]).then(setShowBanner);
+    };
+    sync();
+    const unsubscribe = onConsentChange(sync);
     (window as any).openCookiePreferences = () => setShowModal(true);
     initTrackingIntegrations();
+    return unsubscribe;
   }, []);
 
   const persist = async (next: Prefs) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    applyConsent(next);
-    setPrefs(next);
+    saveChoices({ analytics: next.analytics ? "granted" : "denied", advertising: next.marketing ? "granted" : "denied" });
     setShowBanner(false);
     setShowModal(false);
     try {
       await supabase.from("cookie_consent_ledger").insert({
         preferences: next as any,
-        policy_version: "v1",
+        policy_version: "v2-2026-12-04",
         user_agent: navigator.userAgent,
         visitor_id: localStorage.getItem("visitor_id") || null,
       });
@@ -101,8 +126,8 @@ export default function CookiePreferenceModal() {
                       We value your privacy
                     </p>
                     <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 leading-snug">
-                      Cookies help us improve your experience &amp; analyze traffic.{" "}
-                      <span className="hidden md:inline">GDPR &amp; DPDP compliant.</span>
+                      Choose analytics and advertising cookies. This helps us improve the site and measure our advertising.{" "}
+                      <a href="/privacy" className="underline">Privacy policy</a>
                     </p>
                   </div>
                 </div>
@@ -155,12 +180,13 @@ export default function CookiePreferenceModal() {
                   <p className="text-xs text-muted-foreground mt-0.5">{row.desc}</p>
                 </div>
                 <Switch
-                  checked={(prefs as any)[row.key]}
-                  disabled={row.locked}
+                  checked={row.locked || (!(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl && (prefs as any)[row.key])}
+                  disabled={row.locked || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl}
                   onCheckedChange={(v) => setPrefs({ ...prefs, [row.key]: v } as Prefs)}
                 />
               </div>
             ))}
+            {(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl && <p className="text-xs text-muted-foreground">Your browser's privacy signal keeps optional tracking off.</p>}
             <div className="flex gap-2 justify-end pt-2">
               <Button variant="outline" size="sm" onClick={() => persist(DEFAULTS)}>Reject all</Button>
               <Button size="sm" onClick={() => persist(prefs)}>Save preferences</Button>

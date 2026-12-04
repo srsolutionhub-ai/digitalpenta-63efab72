@@ -11,6 +11,7 @@
  */
 
 import { getVisitorId, getSessionId } from "./visitorTracking";
+import { readChoice } from "./consent";
 
 const ENV_MEASUREMENT_ID =
   (import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY as string | undefined) ||
@@ -59,7 +60,7 @@ export function initGa4ConsentDefaults(): void {
 
 function loadTag(): void {
   const id = MEASUREMENT_ID_();
-  if (loaded || !id || gtmMode) return;
+  if (loaded || !/^G-[A-Z0-9]+$/.test(id) || gtmMode || !granted || readChoice("analytics") !== "granted") return;
   loaded = true;
   const s = document.createElement("script");
   s.async = true;
@@ -67,8 +68,9 @@ function loadTag(): void {
   document.head.appendChild(s);
 
   gtag("js", new Date());
+  gtag("set", "developer_id.dZjgwMW", true);
   gtag("config", id, {
-    send_page_view: false, // SPA — we send page_view manually on route change
+    // Direct GA4 owns its first view and enhanced-measurement History views.
     user_id: getVisitorId(),
     dp_session_id: getSessionId(),
   });
@@ -84,6 +86,8 @@ export function setGa4MeasurementId(id: string): void {
 
 export function setGa4Consent(analytics: boolean, marketing = false): void {
   if (typeof window === "undefined") return;
+  analytics = analytics && readChoice("analytics") === "granted";
+  marketing = marketing && readChoice("advertising") === "granted";
   granted = analytics;
   gtag("consent", "update", {
     analytics_storage: analytics ? "granted" : "denied",
@@ -105,7 +109,7 @@ export function setGa4Consent(analytics: boolean, marketing = false): void {
 
 /** Forwards one event to GA4. No-op until consent + measurement ID exist. */
 export function forwardToGa4(eventName: string, params: Record<string, unknown>): void {
-  if (typeof window === "undefined" || !granted || gtmMode || !MEASUREMENT_ID_()) return;
+  if (typeof window === "undefined" || !granted || readChoice("analytics") !== "granted" || gtmMode || !MEASUREMENT_ID_() || eventName === "page_view") return;
   gtag("event", eventName, {
     ...params,
     user_id: getVisitorId(),

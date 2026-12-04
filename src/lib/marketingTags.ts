@@ -28,6 +28,10 @@ function PIXEL_ID_(): string { return ENV_PIXEL_ID || dynamicPixelId; }
 function LI_ID_(): string { return ENV_LI_ID || dynamicLiId; }
 
 import { setGa4GtmMode } from "./ga4";
+import { readChoice } from "./consent";
+
+// Env-owned GTM must suppress direct GA4 before the first consent update.
+setGa4GtmMode(/^GTM-[A-Z0-9]+$/.test(ENV_GTM_ID));
 
 let marketingGranted = false;
 let analyticsGranted = false;
@@ -84,7 +88,12 @@ function loadLinkedIn() {
 }
 
 /** Applies IDs discovered via integration_settings (DB-configured tags). Env vars always win. */
-export function setGtmId(id: string): void { if (!ENV_GTM_ID && id) { dynamicGtmId = id; if (marketingGranted || analyticsGranted) loadGtm(); } }
+export function setGtmId(id: string): void {
+  if (ENV_GTM_ID || !/^GTM-[A-Z0-9]+$/.test(id)) return;
+  dynamicGtmId = id;
+  setGa4GtmMode(true);
+  if (marketingGranted || analyticsGranted) loadGtm();
+}
 export function setPixelId(id: string): void { if (!ENV_PIXEL_ID && id) { dynamicPixelId = id; if (marketingGranted) loadPixel(); } }
 export function setLinkedInId(id: string): void { if (!ENV_LI_ID && id) { dynamicLiId = id; if (marketingGranted) loadLinkedIn(); } }
 
@@ -96,21 +105,22 @@ export function setLinkedInId(id: string): void { if (!ENV_LI_ID && id) { dynami
  */
 export function setMarketingConsent(granted: boolean, analytics = false): void {
   if (typeof window === "undefined") return;
-  marketingGranted = granted;
-  analyticsGranted = analytics;
-  if (granted || analytics) loadGtm();
-  if (!granted) {
-    if (window.fbq && loaded.pixel) window.fbq("consent", "revoke");
+  marketingGranted = granted && readChoice("advertising") === "granted";
+  analyticsGranted = analytics && readChoice("analytics") === "granted";
+  if (marketingGranted || analyticsGranted) loadGtm();
+  if (!marketingGranted) {
+    // Applies to GTM-owned Pixel instances too, not only our direct fallback.
+    window.fbq?.("consent", "revoke");
     return;
   }
-  if (window.fbq && loaded.pixel) window.fbq("consent", "grant");
+  window.fbq?.("consent", "grant");
   loadPixel();
   loadLinkedIn();
 }
 
 /** Mirrors a confirmed conversion into ad platforms (no-op without consent). */
 export function forwardConversionToAds(name: string, params: Record<string, unknown>): void {
-  if (!marketingGranted) return;
+  if (!marketingGranted || readChoice("advertising") !== "granted") return;
   const metaMap: Record<string, string> = {
     generate_lead: "Lead", book_call: "Schedule", request_proposal: "SubmitApplication",
     request_audit: "Lead", contact_whatsapp: "Contact", contact_phone: "Contact",

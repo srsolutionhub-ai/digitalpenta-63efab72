@@ -1,5 +1,12 @@
 # Roadmap — SEO Audit & City Expansion
 
+## Requested completion — 4 Dec 2026
+- [ ] Research, review and integrate 13 remaining guides: Kannauj, Bhadohi, Bhilwara, Belagavi, Sivakasi, Kottayam, Rourkela, Dibrugarh, Agra, Dehradun, Haridwar, Alwar and Bareilly; require 3,000 eligible words each.
+- [ ] Run internal exact/near-duplicate checks, source review, sitemap/schema checks and mobile/desktop route verification; external plagiarism certification is not available from these checks.
+- [ ] Rerun available SEO scanners and verify domain, client-count and schema corrections without changing unrelated items.
+- [ ] Verify GTM-owned GA4/Meta wiring and consent; live setup waits on the user's real container, measurement and pixel IDs and account access. Do not invent IDs or guarantee enquiries.
+- Earlier full-city depth and security work remain separate unfinished scopes; this request is for the named 13 guides, selected SEO findings and tracking setup.
+
 ## City expansion — requested completion (15 Nov 2026)
 - [ ] Research and add at least 18 distinct Indian cities to reach 100 Indian location pages.
 - [ ] Expand existing and new location pages to at least 3,000 substantive words each, with city-specific research and no spun copy.
@@ -63,7 +70,7 @@
 
 ## Standing constraints
 - No publish unless asked. No fake claims/gamification; preserve confirmed real claims.
-- Skip GTM/Resend/Meta setup; Google Search Console setup explicitly authorized on 2 Nov 2026.
+- Resend setup remains deferred; Google Search Console setup authorized on 2 Nov 2026 and GTM/GA4/Meta tracking setup explicitly requested on 4 Dec 2026.
 
 ## City expansion — Batch 2 continuation
 - [x] Restore and integrate 48 city-specific content records and page introductions.

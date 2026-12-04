@@ -36,12 +36,12 @@ export default function BlogPreviewSection() {
           itemListElement: posts.map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `https://digitalpenta.com/blog/${p.slug}`,
+            url: `https://digitalpenta.app/blog/${p.slug}`,
             item: {
               "@type": "BlogPosting",
               headline: p.title,
               description: p.excerpt,
-              url: `https://digitalpenta.com/blog/${p.slug}`,
+              url: `https://digitalpenta.app/blog/${p.slug}`,
               articleSection: p.category,
               author: { "@type": "Organization", name: "Digital Penta" },
             },

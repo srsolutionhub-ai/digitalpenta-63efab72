@@ -25,6 +25,7 @@
 
 import { queueVisitorEvent, trackPagePath } from "./visitorTracking";
 import { forwardToGa4, initGa4ConsentDefaults } from "./ga4";
+import { readChoice } from "./consent";
 
 type GA4Params = Record<string, string | number | boolean | undefined>;
 
@@ -35,7 +36,7 @@ declare global {
   }
 }
 
-const ORIGIN_HOST = "digitalpenta.com";
+const ORIGIN_HOST = "digitalpenta.app";
 
 function getLocale(): "en" | "ar" {
   if (typeof window === "undefined") return "en";
@@ -56,14 +57,28 @@ function getMarket(): "in" | "ae" | "sa" | "qa" | "bh" | "global" {
 /** Push an event into dataLayer (GTM) and gtag if present. */
 export function trackEvent(eventName: string, params: GA4Params = {}): void {
   if (typeof window === "undefined") return;
+  const analytics = readChoice("analytics") === "granted";
+  const marketing = readChoice("advertising") === "granted";
+  // Do not queue refused moments for a container that loads after acceptance.
+  if (!analytics && !marketing) return;
+  if (/^\/(?:dashboard|auth|login|signup|reset-password)(?:\/|$)/.test(window.location.pathname)) return;
 
   const enriched: GA4Params = {
     page_path: window.location.pathname,
-    page_location: window.location.href,
+    page_location: window.location.origin + window.location.pathname,
     locale: getLocale(),
     market: getMarket(),
     ...params,
+    dp_consent_analytics: analytics ? "granted" : "denied",
+    dp_consent_marketing: marketing ? "granted" : "denied",
   };
+  for (const key of ["outbound_url", "cta_target", "page_location"]) {
+    const value = enriched[key];
+    if (typeof value !== "string") continue;
+    if (/^(?:tel:|mailto:)|wa\.me|api\.whatsapp/i.test(value)) { delete enriched[key]; continue; }
+    try { const url = new URL(value, window.location.origin); enriched[key] = url.origin + url.pathname; }
+    catch { delete enriched[key]; }
+  }
 
   // GTM / GA4 dataLayer push
   window.dataLayer = window.dataLayer || [];
