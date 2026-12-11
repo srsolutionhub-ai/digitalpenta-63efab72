@@ -1,5 +1,10 @@
 # Roadmap — SEO Audit & City Expansion
 
+## Confirmed Tag Manager ID — 11 Dec 2026
+- [x] Configure the user-supplied GTM-W96PCWBF container through the existing consent-gated loader; verify rejection, acceptance, single loading and no direct GA4/Pixel duplicate.
+- Verification: 7 selected tests passed; preview Reject produced no container request, Accept loaded the exact container once with Google HTTP 200, no direct GA4/Pixel scripts and no page exceptions. No production publish or provider-event receipt verification.
+- GA4/Meta tags and provider receipt remain dependent on the container configuration; publishing is not authorised by an ID reply.
+
 ## Requested completion — 4 Dec 2026
 - [ ] Research, review and integrate 13 remaining guides: Kannauj, Bhadohi, Bhilwara, Belagavi, Sivakasi, Kottayam, Rourkela, Dibrugarh, Agra, Dehradun, Haridwar, Alwar and Bareilly; require 3,000 eligible words each.
 - [ ] Run internal exact/near-duplicate checks, source review, sitemap/schema checks and mobile/desktop route verification; external plagiarism certification is not available from these checks.

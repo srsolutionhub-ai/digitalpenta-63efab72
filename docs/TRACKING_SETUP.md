@@ -1,5 +1,16 @@
 # Digital Penta — Complete Tracking Setup Guide (2026 edition)
 
+## Confirmed website container — 11 December 2026
+
+- The user supplied Web container **GTM-W96PCWBF**. The website's existing consent-gated loader uses it as the project default; explicit environment or enabled dashboard settings can override it.
+- Do **not** paste the supplied `gtm.js` script or another bootstrap into the site. The existing loader inserts it once after analytics or advertising acceptance, with Consent Mode defaults already set. Rejecting both purposes or Global Privacy Control prevents loading.
+- GA4 and Meta must be configured **inside this container**. The website suppresses its direct GA4/Pixel installations when GTM owns tracking. Loading a container alone does not establish that either provider has received an event.
+- In GTM, enable Consent Overview. Require `analytics_storage` for analytics tags and `ad_storage`, `ad_user_data`, `ad_personalization` plus the advertising-choice trigger condition for advertising tags. Google built-in consent checks alone can still send denied-consent pings; use additional blocking checks for this site's chosen consent-only route.
+- `dp_consent_update` carries `dp_consent_analytics` and `dp_consent_marketing`. Configure relevant tags for first acceptance and later changes; do not rely only on All Pages when permission changes after container initialization. Every event trigger must check its own purpose's current granted value.
+- Decide one page-view owner: with GA4 enhanced measurement's **Page changes based on browser history events** enabled, do not forward the site's custom `page_view` as another GA4 page view. For a deliberately manual custom-event setup, disable that enhanced history setting first and suppress the base tag's initial page view. `send_page_view=false` alone does not disable enhanced history views.
+- After publishing the container, use Tag Assistant on **https://digitalpenta.app** and verify receipt separately in GA4 DebugView and Meta Test Events. A website publish is also required for this code change to reach the live site. No enquiry or attribution guarantee follows from tag installation.
+- The older guide below contains optional paths and illustrative IDs; this confirmed-container section takes precedence where its ownership, consent or page-view rules differ.
+
 **Who this is for:** the person setting up Google Analytics 4, Google Tag Manager, Google Ads conversions, Meta Pixel + Conversions API, LinkedIn Insight Tag and UTM links for `https://digitalpenta.com`.
 
 **How to use it:** do the parts in order, and tick each box before moving on. Parts 1–6 need no coding. Parts 7–9 are for a developer.

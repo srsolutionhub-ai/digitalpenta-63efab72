@@ -18,12 +18,14 @@ declare global {
 }
 
 const ENV_GTM_ID = (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() || "";
+// User-confirmed Web container; settings/env may explicitly override it.
+const PROJECT_GTM_ID = "GTM-W96PCWBF";
 const ENV_PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "";
 const ENV_LI_ID = (import.meta.env.VITE_LINKEDIN_PARTNER_ID as string | undefined)?.trim() || "";
 let dynamicGtmId = "";
 let dynamicPixelId = "";
 let dynamicLiId = "";
-function GTM_ID_(): string { return ENV_GTM_ID || dynamicGtmId; }
+function GTM_ID_(): string { return ENV_GTM_ID || dynamicGtmId || PROJECT_GTM_ID; }
 function PIXEL_ID_(): string { return ENV_PIXEL_ID || dynamicPixelId; }
 function LI_ID_(): string { return ENV_LI_ID || dynamicLiId; }
 
@@ -31,7 +33,7 @@ import { setGa4GtmMode } from "./ga4";
 import { readChoice } from "./consent";
 
 // Env-owned GTM must suppress direct GA4 before the first consent update.
-setGa4GtmMode(/^GTM-[A-Z0-9]+$/.test(ENV_GTM_ID));
+setGa4GtmMode(/^GTM-[A-Z0-9]+$/.test(GTM_ID_()));
 
 let marketingGranted = false;
 let analyticsGranted = false;

@@ -1,8 +1,13 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { trackConversion, META_EVENT } from "@/lib/events";
+import { saveChoices } from "@/lib/consent";
 
 describe("conversion dataLayer contract", () => {
-  beforeEach(() => { window.dataLayer = []; });
+  beforeEach(() => {
+    localStorage.clear();
+    saveChoices({ analytics: "granted", advertising: "granted" });
+    window.dataLayer = [];
+  });
 
   it("pushes a unique event_id and Meta event name for each conversion", () => {
     trackConversion("generate_lead", { form: "contact" });
