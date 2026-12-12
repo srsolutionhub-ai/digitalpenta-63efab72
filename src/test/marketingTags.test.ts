@@ -43,14 +43,29 @@ describe("confirmed GTM container and consent", () => {
     expect(scripts[0].src).toBe("https://www.googletagmanager.com/gtm.js?id=GTM-W96PCWBF");
   });
 
-  it("does not load a duplicate direct Pixel alongside GTM", async () => {
-    const { setMarketingConsent, setPixelId } = await import("@/lib/marketingTags");
+  it("configures Pixel 2962610220768491 without a duplicate direct installation alongside GTM", async () => {
+    const { setMarketingConsent, PROJECT_META_PIXEL_ID, marketingTagsConfigured } = await import("@/lib/marketingTags");
     const { saveChoices } = await import("@/lib/consent");
+    expect(PROJECT_META_PIXEL_ID).toBe("2962610220768491");
+    expect(marketingTagsConfigured.pixel).toBe(true);
     saveChoices({ analytics: "granted", advertising: "granted" });
-    setPixelId("123456789012345");
     setMarketingConsent(true, true);
     expect(document.querySelectorAll('script[src*="googletagmanager"]')).toHaveLength(1);
     expect(document.querySelectorAll('script[src*="connect.facebook.net"]')).toHaveLength(0);
+  });
+
+  it("revokes a GTM-owned Pixel immediately when marketing permission is withdrawn", async () => {
+    const { setMarketingConsent } = await import("@/lib/marketingTags");
+    const { saveChoices } = await import("@/lib/consent");
+    const fbq = vi.fn();
+    vi.stubGlobal("fbq", fbq);
+    saveChoices({ analytics: "granted", advertising: "granted" });
+    setMarketingConsent(true, true);
+    fbq.mockClear();
+    saveChoices({ analytics: "granted", advertising: "denied" });
+    setMarketingConsent(false, true);
+    expect(fbq).toHaveBeenCalledWith("consent", "revoke");
+    expect(fbq).not.toHaveBeenCalledWith("consent", "grant");
   });
 
   it("honours Global Privacy Control over saved acceptance", async () => {

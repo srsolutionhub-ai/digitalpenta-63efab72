@@ -5,14 +5,16 @@
 - [x] Record the user-supplied GA4 Measurement ID G-12X1CHSLYF as a project default while preserving GTM as the only GA4 tag owner.
 - Verification: 7 selected tests passed; current preview Accept loaded GTM-W96PCWBF once, produced zero direct GA4 script/request entries and no page exceptions. Earlier Reject testing produced no container request. No production publish or provider-event receipt verification.
 - [ ] Configure and publish the Google tag and GA4 event tags inside GTM using G-12X1CHSLYF, then verify GA4 DebugView receipt. This requires the user's GTM account action/access.
-- [ ] Add Meta only after the user supplies the real numeric Pixel ID; verify Meta Test Events separately. No enquiry or lead-volume guarantee.
+- [x] Record the user-supplied Meta Pixel ID 2962610220768491 as the project default without adding a direct snippet or noscript image; preserve marketing-consent gating and GTM ownership.
+- Meta ID verification: 8 selected tests passed, including the exact ID, no duplicate installation and immediate withdrawal. Current preview Reject sent no GTM/Meta requests; Accept all requested GTM-W96PCWBF once, with no direct Meta script, no Meta event request and no page exceptions. Build OK. Remote Meta tags and event receipt remain unverified; no production publish.
+- [ ] Configure and publish Meta tags inside GTM using 2962610220768491, then verify Meta Test Events and dataset restrictions. Requires GTM account action/access and Meta Events Manager access; no enquiry or lead-volume guarantee.
 - Publishing the website is not authorised by an ID reply.
 
 ## Requested completion — 4 Dec 2026
 - [ ] Research, review and integrate 13 remaining guides: Kannauj, Bhadohi, Bhilwara, Belagavi, Sivakasi, Kottayam, Rourkela, Dibrugarh, Agra, Dehradun, Haridwar, Alwar and Bareilly; require 3,000 eligible words each.
 - [ ] Run internal exact/near-duplicate checks, source review, sitemap/schema checks and mobile/desktop route verification; external plagiarism certification is not available from these checks.
 - [ ] Rerun available SEO scanners and verify domain, client-count and schema corrections without changing unrelated items.
-- [ ] Verify GTM-owned GA4/Meta wiring and consent; live setup waits on the user's real container, measurement and pixel IDs and account access. Do not invent IDs or guarantee enquiries.
+- [ ] Verify GTM-owned GA4/Meta wiring and consent; all three real IDs are now supplied, but live container setup and provider receipt still require account access/action. Do not guarantee enquiries.
 - Earlier full-city depth and security work remain separate unfinished scopes; this request is for the named 13 guides, selected SEO findings and tracking setup.
 
 ## City expansion — requested completion (15 Nov 2026)

@@ -2,8 +2,10 @@
 
 ## Confirmed website IDs — 12 December 2026
 
-- The user supplied Web container **GTM-W96PCWBF** and GA4 Measurement ID **G-12X1CHSLYF**. Both are project defaults; explicit environment or enabled dashboard settings can override them.
-- In GTM, set the Constant variable **`CONST - GA4 ID` = `G-12X1CHSLYF`**. Use it for the Google tag and every GA4 Event tag. The Meta Pixel constant must remain unset until the user supplies its real numeric ID.
+- The user supplied Web container **GTM-W96PCWBF**, GA4 Measurement ID **G-12X1CHSLYF** and Meta Pixel ID **2962610220768491**. All are project defaults; explicit environment or enabled dashboard settings can override them.
+- In GTM, set the Constant variables **`CONST - GA4 ID` = `G-12X1CHSLYF`** and **`CONST - Meta Pixel ID` = `2962610220768491`**. Use them for their respective tags.
+- Do not paste the supplied Meta script or its `noscript` image into the website: both would bypass the single-owner setup, and the image bypasses consent. Keep advanced matching and automatic form-data collection off. For Custom HTML use `fbq('init', '2962610220768491', {}, {agent:'lovable'})` after advertising acceptance; use one PageView owner and the existing confirmed `generate_lead` event for Lead, with its `event_id`.
+- Retain consent evidence, check Events Manager dataset restrictions, accept Meta's Business Tools Terms, disclose Meta sharing in the privacy notice and allow withdrawal through Cookie settings (including a contact route for CRM leads). No CAPI or customer matching is added by this ID reply.
 - **Selected route: Option B — everything through GTM.** Do not enable a separate direct GA4 installation.
 - Do **not** paste the supplied `gtm.js` script or another bootstrap into the site. The existing loader inserts it once after analytics or advertising acceptance, with Consent Mode defaults already set. Rejecting both purposes or Global Privacy Control prevents loading.
 - GA4 and Meta must be configured **inside this container**. The website suppresses its direct GA4/Pixel installations when GTM owns tracking. Loading a container alone does not establish that either provider has received an event.

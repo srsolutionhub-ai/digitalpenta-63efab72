@@ -21,12 +21,14 @@ const ENV_GTM_ID = (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() |
 // User-confirmed Web container; settings/env may explicitly override it.
 const PROJECT_GTM_ID = "GTM-W96PCWBF";
 const ENV_PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "";
+// User-confirmed Pixel; GTM remains its sole owner while the container is active.
+export const PROJECT_META_PIXEL_ID = "2962610220768491";
 const ENV_LI_ID = (import.meta.env.VITE_LINKEDIN_PARTNER_ID as string | undefined)?.trim() || "";
 let dynamicGtmId = "";
 let dynamicPixelId = "";
 let dynamicLiId = "";
 function GTM_ID_(): string { return ENV_GTM_ID || dynamicGtmId || PROJECT_GTM_ID; }
-function PIXEL_ID_(): string { return ENV_PIXEL_ID || dynamicPixelId; }
+function PIXEL_ID_(): string { return ENV_PIXEL_ID || dynamicPixelId || PROJECT_META_PIXEL_ID; }
 function LI_ID_(): string { return ENV_LI_ID || dynamicLiId; }
 
 import { setGa4GtmMode } from "./ga4";

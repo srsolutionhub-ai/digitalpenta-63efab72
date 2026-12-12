@@ -2,7 +2,9 @@
 
 **Website:** https://digitalpenta.app · **Last updated:** 12 December 2026
 
-**Confirmed IDs:** GTM container **`GTM-W96PCWBF`** · GA4 Measurement ID **`G-12X1CHSLYF`**. The Meta Pixel ID is still pending; do not publish a Meta tag with an example or empty ID.
+**Confirmed IDs:** GTM container **`GTM-W96PCWBF`** · GA4 Measurement ID **`G-12X1CHSLYF`** · Meta Pixel **`2962610220768491`**.
+
+**Consent-only route takes precedence:** GTM is the sole tag owner. Do not paste the supplied Meta snippet or its noscript image into the website. Every Meta trigger must require `dp_consent_marketing` = `granted` plus `ad_storage`, `ad_user_data` and `ad_personalization`; analytics acceptance alone must never fire Meta. Require analytics acceptance and additional `analytics_storage` checks for every GA4 tag rather than the older built-in-check-only advice below. Handle later acceptance using `dp_consent_update` without replaying refused events. Keep automatic advanced matching and form-data collection off. Website defaults do not configure or publish the remote container; Meta receipt and dataset eligibility remain unverified until Events Manager is checked.
 
 This guide is for running **Google Analytics 4 and the Meta (Facebook) Pixel from inside one Google Tag Manager container**. Work through it from top to bottom. Every name below (event names, variable names) matches what the website sends, so copy them exactly.
 
@@ -113,7 +115,7 @@ Create each with **Data Layer Version 2**:
 | `DLV - meta_event_name` | `meta_event_name` |
 | `DLV - consent_marketing` | `dp_consent_marketing` |
 
-Also create a **Constant** variable `CONST - GA4 ID` = your `G-12X1CHSLYF`, and `CONST - Meta Pixel ID` = your Pixel ID.
+Also create a **Constant** variable `CONST - GA4 ID` = `G-12X1CHSLYF`, and `CONST - Meta Pixel ID` = `2962610220768491`.
 
 ### 4.3 Turn on consent overview
 **Admin → Container Settings → Additional Settings → tick "Enable consent overview"** → Save. (The website sets the consent defaults; you do **not** need a CMP template in GTM.)
@@ -178,7 +180,8 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '{{CONST - Meta Pixel ID}}');
+fbq('consent', 'grant');
+fbq('init', '{{CONST - Meta Pixel ID}}', {}, {agent:'lovable'});
 fbq('track', 'PageView');
 </script>
 ```
