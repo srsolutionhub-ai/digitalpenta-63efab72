@@ -15,9 +15,10 @@ describe("confirmed GTM container and consent", () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { value: false, configurable: true });
   });
 
-  it("uses GTM ownership before any direct GA4 tag can load", async () => {
+  it("uses GTM ownership for the confirmed GA4 property before any direct tag can load", async () => {
     await import("@/lib/marketingTags");
-    const { isGa4GtmMode } = await import("@/lib/ga4");
+    const { isGa4Configured, isGa4GtmMode } = await import("@/lib/ga4");
+    expect(isGa4Configured()).toBe(true);
     expect(isGa4GtmMode()).toBe(true);
     expect(document.querySelectorAll('script[src*="googletagmanager"]')).toHaveLength(0);
   });

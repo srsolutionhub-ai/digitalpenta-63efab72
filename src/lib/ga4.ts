@@ -17,8 +17,10 @@ const ENV_MEASUREMENT_ID =
   (import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY as string | undefined) ||
   (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) ||
   "";
+// User-confirmed property; GTM remains the tag owner when its container is configured.
+const PROJECT_GA4_MEASUREMENT_ID = "G-12X1CHSLYF";
 let dynamicMeasurementId = "";
-function MEASUREMENT_ID_(): string { return ENV_MEASUREMENT_ID || dynamicMeasurementId; }
+function MEASUREMENT_ID_(): string { return ENV_MEASUREMENT_ID || dynamicMeasurementId || PROJECT_GA4_MEASUREMENT_ID; }
 
 let loaded = false;
 let granted = false;

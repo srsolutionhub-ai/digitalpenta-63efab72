@@ -1,6 +1,8 @@
 # Digital Penta — Google Tag Manager setup guide (GA4 + Meta Pixel through GTM)
 
-**Website:** https://digitalpenta.app · **Last updated:** November 2026
+**Website:** https://digitalpenta.app · **Last updated:** 12 December 2026
+
+**Confirmed IDs:** GTM container **`GTM-W96PCWBF`** · GA4 Measurement ID **`G-12X1CHSLYF`**. The Meta Pixel ID is still pending; do not publish a Meta tag with an example or empty ID.
 
 This guide is for running **Google Analytics 4 and the Meta (Facebook) Pixel from inside one Google Tag Manager container**. Work through it from top to bottom. Every name below (event names, variable names) matches what the website sends, so copy them exactly.
 
@@ -29,14 +31,14 @@ This guide is for running **Google Analytics 4 and the Meta (Facebook) Pixel fro
 2. **Create Account** → Account name `Digital Penta` → Country `India`.
 3. Container name `digitalpenta.app` → Target platform **Web** → **Create** → accept the terms.
 4. Close the code-snippet popup. **You do not paste that code anywhere**; the website loads GTM itself.
-5. Copy the container ID at the top (looks like `GTM-ABC1234`).
+5. Copy the container ID at the top (looks like `GTM-W96PCWBF`).
 
 ### 1.2 Google Analytics 4 property
 1. Open https://analytics.google.com → **Admin** (gear) → **Create** → **Property**.
 2. Name `Digital Penta Website`, time zone **India (GMT+5:30)**, currency **INR** → business details → **Create**.
 3. **Data streams** → **Web** → URL `https://digitalpenta.app` → name `Website` → **Create stream**.
 4. In the stream, open **Enhanced measurement** (gear) and switch **off** *Page views → "Page changes based on browser history events"*. The site already sends its own page views. Leave scrolls **off** (the site sends `scroll_depth`). Outbound clicks, site search and file downloads can stay on.
-5. Copy the **Measurement ID** (`G-XXXXXXXXXX`).
+5. Copy the **Measurement ID** (`G-12X1CHSLYF`).
 6. **Admin → Data collection and modification → Data retention** → set to **14 months** → Save.
 7. **Admin → Data collection** → turn on **Google signals** only if your privacy policy mentions it (it already covers Google Analytics).
 
@@ -53,7 +55,7 @@ This guide is for running **Google Analytics 4 and the Meta (Facebook) Pixel fro
 ## Part 2 — Tell the website your GTM ID
 
 1. Sign in to the admin panel → **Integrations**.
-2. On **Google Tag Manager**, paste `GTM-ABC1234`, switch it **On**, Save.
+2. On **Google Tag Manager**, paste `GTM-W96PCWBF`, switch it **On**, Save.
 3. **Do not** also turn on the GA4 or Meta Pixel cards there. With GTM on, they would be ignored anyway, but keep things clean.
 4. Publish nothing extra; the site reads this setting on every visit.
 
@@ -111,7 +113,7 @@ Create each with **Data Layer Version 2**:
 | `DLV - meta_event_name` | `meta_event_name` |
 | `DLV - consent_marketing` | `dp_consent_marketing` |
 
-Also create a **Constant** variable `CONST - GA4 ID` = your `G-XXXXXXXXXX`, and `CONST - Meta Pixel ID` = your Pixel ID.
+Also create a **Constant** variable `CONST - GA4 ID` = your `G-12X1CHSLYF`, and `CONST - Meta Pixel ID` = your Pixel ID.
 
 ### 4.3 Turn on consent overview
 **Admin → Container Settings → Additional Settings → tick "Enable consent overview"** → Save. (The website sets the consent defaults; you do **not** need a CMP template in GTM.)

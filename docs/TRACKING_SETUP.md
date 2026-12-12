@@ -1,8 +1,10 @@
 # Digital Penta — Complete Tracking Setup Guide (2026 edition)
 
-## Confirmed website container — 11 December 2026
+## Confirmed website IDs — 12 December 2026
 
-- The user supplied Web container **GTM-W96PCWBF**. The website's existing consent-gated loader uses it as the project default; explicit environment or enabled dashboard settings can override it.
+- The user supplied Web container **GTM-W96PCWBF** and GA4 Measurement ID **G-12X1CHSLYF**. Both are project defaults; explicit environment or enabled dashboard settings can override them.
+- In GTM, set the Constant variable **`CONST - GA4 ID` = `G-12X1CHSLYF`**. Use it for the Google tag and every GA4 Event tag. The Meta Pixel constant must remain unset until the user supplies its real numeric ID.
+- **Selected route: Option B — everything through GTM.** Do not enable a separate direct GA4 installation.
 - Do **not** paste the supplied `gtm.js` script or another bootstrap into the site. The existing loader inserts it once after analytics or advertising acceptance, with Consent Mode defaults already set. Rejecting both purposes or Global Privacy Control prevents loading.
 - GA4 and Meta must be configured **inside this container**. The website suppresses its direct GA4/Pixel installations when GTM owns tracking. Loading a container alone does not establish that either provider has received an event.
 - In GTM, enable Consent Overview. Require `analytics_storage` for analytics tags and `ad_storage`, `ad_user_data`, `ad_personalization` plus the advertising-choice trigger condition for advertising tags. Google built-in consent checks alone can still send denied-consent pings; use additional blocking checks for this site's chosen consent-only route.
@@ -240,7 +242,7 @@ Use GTM if you chose Option B, or need Google Ads conversion tags, remarketing, 
 | DLV - phone_number | `phone_number` |
 | DLV - email | `email` |
 
-Create one **Constant** variable: `CONST - GA4 ID` = your `G-…`.
+Create one **Constant** variable: `CONST - GA4 ID` = `G-12X1CHSLYF` (the confirmed Measurement ID).
 
 ### 3.4 Google tag (GA4 base) — Option B only
 1. **Tags → New → Tag configuration → Google Tag**.
